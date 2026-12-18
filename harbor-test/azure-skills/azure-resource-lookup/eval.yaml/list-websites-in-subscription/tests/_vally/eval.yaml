@@ -1,0 +1,14 @@
+name: azure-resource-lookup-integration-eval
+scoring:
+  threshold: 0.8
+stimuli:
+  - name: List websites in subscription
+    prompt: List the websites in my subscription
+    graders:
+      - type: skill-invocation
+        config:
+          required:
+            - azure-resource-lookup
+      - type: output-not-matches
+        config:
+          pattern: (?i)fatal error|unhandled exception|stack trace

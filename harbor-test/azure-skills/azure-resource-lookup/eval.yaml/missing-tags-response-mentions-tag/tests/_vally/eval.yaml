@@ -1,0 +1,17 @@
+name: azure-resource-lookup-integration-eval
+scoring:
+  threshold: 0.8
+stimuli:
+  - name: Missing tags response mentions tag
+    prompt: Find resources missing the required tag 'foo'
+    graders:
+      - type: output-matches
+        config:
+          pattern: stuntagged
+      - type: output-matches
+        config:
+          pattern: (?i)tag
+      - type: completed
+      - type: output-not-matches
+        config:
+          pattern: (?i)fatal error|unhandled exception|stack trace

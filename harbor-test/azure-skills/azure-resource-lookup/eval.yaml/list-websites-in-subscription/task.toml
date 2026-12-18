@@ -1,0 +1,14 @@
+version = "1.0"
+
+[metadata]
+tags = ["azure-resource-lookup-integration-eval"]
+vally_requires = {}
+
+[verifier]
+timeout_sec = 600
+
+[agent]
+timeout_sec = 600
+
+[environment]
+build_timeout_sec = 600.0

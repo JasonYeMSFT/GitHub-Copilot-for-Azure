@@ -1,0 +1,14 @@
+name: azure-resource-lookup-integration-eval
+scoring:
+  threshold: 0.8
+stimuli:
+  - name: Orphaned disks response mentions disk
+    prompt: Find orphaned or unattached disks in my subscription
+    graders:
+      - type: output-matches
+        config:
+          pattern: (?i)disk
+      - type: completed
+      - type: output-not-matches
+        config:
+          pattern: (?i)fatal error|unhandled exception|stack trace

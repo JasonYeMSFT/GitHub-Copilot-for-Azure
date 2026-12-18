@@ -1,0 +1,14 @@
+name: azure-resource-lookup-integration-eval
+scoring:
+  threshold: 0.8
+stimuli:
+  - name: Cross-subscription inventory mentions resources
+    prompt: How many resources do I have by type across all subscriptions?
+    graders:
+      - type: output-matches
+        config:
+          pattern: (?i)resource
+      - type: completed
+      - type: output-not-matches
+        config:
+          pattern: (?i)fatal error|unhandled exception|stack trace

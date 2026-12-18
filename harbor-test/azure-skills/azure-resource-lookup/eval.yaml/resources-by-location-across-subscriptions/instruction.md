@@ -1,0 +1,1 @@
+Show me resources by location across subscriptions

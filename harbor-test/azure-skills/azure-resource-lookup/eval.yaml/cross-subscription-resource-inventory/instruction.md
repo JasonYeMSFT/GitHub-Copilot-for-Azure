@@ -1,0 +1,1 @@
+How many resources do I have by type across all subscriptions?

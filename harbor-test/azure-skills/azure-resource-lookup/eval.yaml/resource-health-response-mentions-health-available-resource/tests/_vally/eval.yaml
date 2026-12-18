@@ -1,0 +1,14 @@
+name: azure-resource-lookup-integration-eval
+scoring:
+  threshold: 0.8
+stimuli:
+  - name: Resource health response mentions health/available/resource
+    prompt: Find resources in unhealthy or degraded state
+    graders:
+      - type: output-matches
+        config:
+          pattern: (?i)health|available|resource
+      - type: completed
+      - type: output-not-matches
+        config:
+          pattern: (?i)fatal error|unhandled exception|stack trace

@@ -1,0 +1,1 @@
+Find resources missing the required tag 'foo'

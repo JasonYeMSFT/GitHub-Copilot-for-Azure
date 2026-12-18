@@ -1,0 +1,14 @@
+name: azure-resource-lookup-integration-eval
+scoring:
+  threshold: 0.8
+stimuli:
+  - name: Resources by location mentions location
+    prompt: Show me resources by location across subscriptions
+    graders:
+      - type: output-matches
+        config:
+          pattern: (?i)location
+      - type: completed
+      - type: output-not-matches
+        config:
+          pattern: (?i)fatal error|unhandled exception|stack trace
