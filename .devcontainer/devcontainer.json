@@ -1,0 +1,23 @@
+{
+  "name": "Azure Skill Development",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "remoteUser": "node",
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
+  "updateContentCommand": "npm ci --ignore-scripts && npm ci --prefix scripts --ignore-scripts && npm ci --prefix tests --ignore-scripts",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "DavidAnson.vscode-markdownlint",
+        "GitHub.copilot-chat",
+        "redhat.vscode-yaml"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "docs/Onboarding.md"
+      ]
+    }
+  }
+}

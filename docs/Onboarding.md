@@ -21,6 +21,31 @@ If you want to add a new skill, please submit an onboarding issue following this
 
 We will triage your onboarding request and provide feedback. We encourage you to build a simple version of the skill as a proof of concept. However, since we may request changes, we recommend that you wait for our feedback before diving into implementing the full skill.
 
+## Start with GitHub Codespaces
+
+The Codespace includes GitHub Copilot for chat and inline suggestions in VS Code. Open the **Chat** view and sign in with a GitHub account that has Copilot access if prompted. The separate Copilot CLI workflow for testing built plugins is shown below.
+
+Run `az version` in the Codespace terminal to verify Azure CLI is installed. If you need to access live Azure resources, sign in with `az login --use-device-code`.
+
+From the repository root, build and run the local checks:
+
+```bash
+npm run build
+npm run tokens check
+npm --prefix scripts run frontmatter
+npm --prefix scripts run references
+npm --prefix tests test
+```
+
+Run the build after the codespace is ready: version stamping relies on Git history, and Codespaces initially checks out a shallow clone. If `git rev-parse --is-shallow-repository` still says `true`, wait for Codespaces to finish fetching history before building. Run `npm run build` again after editing a skill.
+
+To try a built plugin manually, use the Copilot CLI bundled with the test dependencies. This example loads `azure-skills`; change the path to test another plugin. Run `/login` in the CLI if prompted:
+
+```bash
+# Test loading azure plugin in Copilot CLI
+./tests/node_modules/.bin/copilot --plugin-dir ./output/azure-skills
+```
+
 ## Local Development
 
 Before making code changes, ensure you have the following installed:
